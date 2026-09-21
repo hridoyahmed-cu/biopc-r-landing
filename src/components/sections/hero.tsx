@@ -66,13 +66,19 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
             >
-              <a
-                href="#register"
-                onClick={() => track('InitiateCheckout', 'cta_click', { location: 'hero' })}
-                className="btn-primary px-7 py-3.5 text-base"
-              >
-                Register Now
-              </a>
+              {siteConfig.registrationOpen ? (
+                <a
+                  href="#register"
+                  onClick={() => track('InitiateCheckout', 'cta_click', { location: 'hero' })}
+                  className="btn-primary px-7 py-3.5 text-base"
+                >
+                  Register Now
+                </a>
+              ) : (
+                <a href="/internship" className="btn-primary px-7 py-3.5 text-base">
+                  See the current course
+                </a>
+              )}
               <a href="#curriculum" className="btn-secondary px-7 py-3.5 text-base">
                 Learn More
               </a>
@@ -109,7 +115,11 @@ export function Hero() {
             <p className="text-sm font-semibold uppercase tracking-wider text-accent-600">
               Registration closes in
             </p>
-            <Countdown target={siteConfig.registrationDeadline} className="mt-3" />
+            {siteConfig.registrationOpen ? (
+              <Countdown target={siteConfig.registrationDeadline} className="mt-3" />
+            ) : (
+              <p className="mt-3 text-sm font-semibold text-muted">Registration closed</p>
+            )}
 
             <div className="mt-6 space-y-3 border-t border-[rgb(var(--border))] pt-5 text-sm">
               <Fact label="Batch starts" value={new Date(siteConfig.courseStartDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} />
@@ -117,13 +127,19 @@ export function Hero() {
               <Fact label="Level" value="Beginner friendly — no coding needed" />
             </div>
 
-            <a
-              href="#register"
-              onClick={() => track('InitiateCheckout', 'cta_click', { location: 'hero_card' })}
-              className="btn-primary mt-6 w-full"
-            >
-              Reserve my seat
-            </a>
+            {siteConfig.registrationOpen ? (
+              <a
+                href="#register"
+                onClick={() => track('InitiateCheckout', 'cta_click', { location: 'hero_card' })}
+                className="btn-primary mt-6 w-full"
+              >
+                Reserve my seat
+              </a>
+            ) : (
+              <a href="/internship" className="btn-primary mt-6 w-full">
+                See the current course
+              </a>
+            )}
 
             {/* Trusted-by strip */}
             <div className="mt-6 grid grid-cols-4 gap-2 border-t border-[rgb(var(--border))] pt-5 text-center">

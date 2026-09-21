@@ -25,7 +25,9 @@ export function JsonLd() {
         category: 'Paid',
         price: siteConfig.price.amount,
         priceCurrency: siteConfig.price.currency,
-        availability: 'https://schema.org/InStock',
+        availability: siteConfig.registrationOpen
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/SoldOut',
         url: `${siteUrl}/r-programming#register`,
       },
       hasCourseInstance: {

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { validateRegistration, type RegistrationPayload } from '@/lib/registration';
+import { siteConfig } from '@/lib/site-config';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,16 @@ function clientIp(req: Request): string {
 }
 
 export async function POST(req: Request) {
+  // The form is gone from the page when the cohort is closed, but the endpoint
+  // is still reachable. Refuse here too, so a stale tab or a direct POST cannot
+  // append a row for a batch that has already started.
+  if (!siteConfig.registrationOpen) {
+    return NextResponse.json(
+      { ok: false, error: 'Registration for this cohort is closed.' },
+      { status: 403 },
+    );
+  }
+
   const ip = clientIp(req);
 
   if (rateLimited(ip)) {

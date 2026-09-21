@@ -48,7 +48,14 @@ export default function RProgrammingPage() {
   return (
     <>
       <JsonLd />
-      <Navbar sections={courseSections} cta={{ href: '#register', label: 'Register Now', track: true }} />
+      <Navbar
+        sections={courseSections}
+        cta={
+          siteConfig.registrationOpen
+            ? { href: '#register', label: 'Register Now', track: true }
+            : { href: '/internship', label: 'Current Course' }
+        }
+      />
       <main>
         <Hero />
         <WhyBiopc />

@@ -19,16 +19,22 @@ export function FinalCta() {
               with a certificate and lifetime recordings.
             </p>
 
-            <div className="mt-8 flex justify-center">
-              <Countdown target={siteConfig.registrationDeadline} />
-            </div>
+            {siteConfig.registrationOpen ? (
+              <div className="mt-8 flex justify-center">
+                <Countdown target={siteConfig.registrationDeadline} />
+              </div>
+            ) : null}
 
             <a
-              href="#register"
-              onClick={() => track('InitiateCheckout', 'cta_click', { location: 'final' })}
+              href={siteConfig.registrationOpen ? '#register' : '/internship'}
+              onClick={
+                siteConfig.registrationOpen
+                  ? () => track('InitiateCheckout', 'cta_click', { location: 'final' })
+                  : undefined
+              }
               className="mt-8 inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-base font-semibold text-brand-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-white/90"
             >
-              Register Now
+              {siteConfig.registrationOpen ? 'Register Now' : 'See the current course'}
             </a>
           </div>
         </div>

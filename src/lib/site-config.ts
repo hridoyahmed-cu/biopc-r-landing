@@ -11,6 +11,11 @@ export const siteConfig = {
   courseSubtitle: 'Learn Data Analysis, Statistics and Bioinformatics with R',
   courseShort: 'A hands-on, beginner-friendly live course that takes biologists from zero coding to confident data analysis in R.',
 
+  // Master switch for the R Programming cohort. With this false the form is
+  // replaced by a closed notice, payment details are hidden, the API rejects
+  // submissions and the structured data reports the offer as sold out.
+  registrationOpen: false,
+
   // Registration deadline (ISO 8601, with timezone). Batch starts 1 Aug 2026,
   // so registration closes end of 31 Jul 2026. Bangladesh Standard Time is UTC+6.
   registrationDeadline: '2026-08-13T23:59:59+06:00',

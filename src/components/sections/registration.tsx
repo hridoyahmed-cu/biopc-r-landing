@@ -165,6 +165,45 @@ export function Registration() {
     }
   }
 
+  // Cohort closed: no form, and crucially no payment details, so nobody can
+  // send money for a batch that has already started.
+  if (!siteConfig.registrationOpen) {
+    const started = new Date(siteConfig.courseStartDate).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    return (
+      <section id="register" className="scroll-mt-20 py-20 sm:py-24">
+        <div className="container-tight">
+          <div className="surface mx-auto max-w-2xl rounded-4xl p-10 text-center shadow-card">
+            <span className="eyebrow">Registration closed</span>
+            <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
+              This cohort has ended
+            </h2>
+            <p className="mt-4 text-muted">
+              Registration for {siteConfig.courseName} is closed &mdash; the batch began on{' '}
+              <strong className="text-[rgb(var(--fg))]">{started}</strong>. This page stays online
+              as a record of the course.
+            </p>
+            <p className="mt-3 text-muted">
+              Interested in the next batch? Get in touch and we will tell you when dates are
+              announced.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="/internship" className="btn-primary px-6 py-3">
+                See the current course
+              </a>
+              <a href={`mailto:${siteConfig.contactEmail}`} className="btn-secondary px-6 py-3">
+                Ask about the next batch
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (status === 'success') {
     return (
       <section id="register" className="py-20 sm:py-24">
