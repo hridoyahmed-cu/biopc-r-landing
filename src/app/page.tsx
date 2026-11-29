@@ -3,7 +3,7 @@ import { Navbar } from '@/components/site/navbar';
 import { Footer } from '@/components/site/footer';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { siteConfig, courseCatalog } from '@/lib/site-config';
+import { siteConfig, courseCatalog, threeInOneCourse } from '@/lib/site-config';
 
 const title = `${siteConfig.org} Academy — Bioinformatics Courses & Training`;
 const description = `${siteConfig.orgTagline}. Live, mentor-led bioinformatics and data-analysis courses for biologists — see what is running now and what has run before.`;
@@ -177,6 +177,12 @@ export default function AcademyHomePage() {
             </section>
           );
         })}
+        <section className="container-tight py-14 text-center">
+          <h2 className="font-display text-2xl font-bold">Course resources</h2>
+          <a className="mt-4 inline-block font-semibold text-accent-600 underline" href={threeInOneCourse.href}>
+            {threeInOneCourse.label} on GitHub
+          </a>
+        </section>
       </main>
       <Footer />
     </>

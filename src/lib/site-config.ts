@@ -64,6 +64,12 @@ export const siteConfig = {
 
 export type SiteConfig = typeof siteConfig;
 
+export const threeInOneCourse = {
+  label: '3-in-One',
+  href: 'https://github.com/md-mustak-khan/3-in-one',
+  external: true,
+};
+
 /** Where each course site lives under courses.biopc.org. */
 export const routes = {
   rProgramming: '/r-programming',
@@ -89,6 +95,10 @@ export type NavMenu = {
  * Add a course by dropping an entry into the right group - no component edits.
  */
 export const courseMenus: NavMenu[] = [
+  {
+    label: 'Courses',
+    items: [threeInOneCourse],
+  },
   {
     label: 'Running Courses',
     items: [
