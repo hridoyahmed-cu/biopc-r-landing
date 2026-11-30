@@ -66,8 +66,7 @@ export type SiteConfig = typeof siteConfig;
 
 export const threeInOneCourse = {
   label: 'The Research Trio (3-in-One)',
-  href: 'https://github.com/md-mustak-khan/3-in-one',
-  external: true,
+  href: '/3-in-one',
 };
 
 /** Where each course site lives under courses.biopc.org. */
@@ -98,6 +97,7 @@ export const courseMenus: NavMenu[] = [
   {
     label: 'Running Courses',
     items: [
+      threeInOneCourse,
       { label: 'Bioinformatics Research Internship 4.0', href: routes.internship },
     ],
   },
