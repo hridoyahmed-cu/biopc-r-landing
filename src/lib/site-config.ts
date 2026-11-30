@@ -98,12 +98,12 @@ export const courseMenus: NavMenu[] = [
     label: 'Running Courses',
     items: [
       threeInOneCourse,
-      { label: 'Bioinformatics Research Internship 4.0', href: routes.internship },
     ],
   },
   {
     label: 'Previous Courses',
     items: [
+      { label: 'Bioinformatics Research Internship 4.0', href: routes.internship },
       { label: siteConfig.courseName, href: routes.rProgramming },
     ],
   },
@@ -121,14 +121,14 @@ export const courseCatalog = [
     open: true,
   },
   {
-    group: 'Running',
+    group: 'Previous',
     name: 'Bioinformatics Research Internship 4.0',
     blurb:
       'A 4-month online cohort: CADD, network pharmacology, DFT, vaccine design, cancer bioinformatics and manuscript writing - with real deliverables and a pathway to TA/RA roles.',
     meta: ['4 months', '7 modules', 'Online cohort'],
     href: routes.internship,
     cta: 'View course',
-    open: true,
+    open: false,
   },
   {
     group: 'Previous',
