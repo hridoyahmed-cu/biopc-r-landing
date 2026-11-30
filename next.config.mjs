@@ -10,7 +10,10 @@ const nextConfig = {
   // living in public/internship. This maps the clean /internship URL onto it;
   // its <base href="/internship/"> keeps the relative assets resolving.
   async rewrites() {
-    return [{ source: '/internship', destination: '/internship/index.html' }];
+    return [
+      { source: '/internship', destination: '/internship/index.html' },
+      { source: '/3-in-one', destination: '/3-in-one/index.html' },
+    ];
   },
   async headers() {
     return [

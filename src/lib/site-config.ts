@@ -65,7 +65,7 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig;
 
 export const threeInOneCourse = {
-  label: '3-in-One',
+  label: 'The Research Trio (3-in-One)',
   href: 'https://github.com/md-mustak-khan/3-in-one',
   external: true,
 };
@@ -96,10 +96,6 @@ export type NavMenu = {
  */
 export const courseMenus: NavMenu[] = [
   {
-    label: 'Courses',
-    items: [threeInOneCourse],
-  },
-  {
     label: 'Running Courses',
     items: [
       { label: 'Bioinformatics Research Internship 4.0', href: routes.internship },
@@ -115,6 +111,15 @@ export const courseMenus: NavMenu[] = [
 
 /** Cards rendered on the academy homepage, one per course. */
 export const courseCatalog = [
+  {
+    group: 'Running',
+    name: threeInOneCourse.label,
+    blurb: 'Study vaccine design, cancer bioinformatics, and research methodology with SPSS.',
+    meta: ['Three research tracks'],
+    href: threeInOneCourse.href,
+    cta: 'View course',
+    open: true,
+  },
   {
     group: 'Running',
     name: 'Bioinformatics Research Internship 4.0',
