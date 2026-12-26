@@ -183,3 +183,24 @@ have", that is why:
 ```bash
 git pull
 ```
+
+---
+
+# Syncing the 3-in-1 course
+
+The 3-in-1 course (The Research Trio) is copied from
+[`md-mustak-khan/3-in-one`](https://github.com/md-mustak-khan/3-in-one) into
+`public/3-in-one/`. That repo is a third party's and there is no fork in between,
+so **a pull request is the review step**:
+
+1. `.github/workflows/sync-3-in-one.yml` checks the course repo daily at 02:30 UTC.
+2. If something changed, it opens (or updates) one pull request here.
+3. **Merge** it to publish. **Close** it to decline that version; the daily check
+   will not propose the same commit again.
+
+To check right away: **Actions** -> **Sync 3-in-1 course** -> **Run workflow**.
+
+Do not hand-edit `public/3-in-one/`: the next sync proposes undoing it. Paths are
+adapted for this domain by `.github/scripts/sync_3in1.py`, which refuses to sync
+if the page refers to a file that does not exist. If the pull request warns that
+the registration address changed, confirm it with the course owner first.

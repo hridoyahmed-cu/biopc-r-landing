@@ -1,0 +1,123 @@
+# Offers updates to the 3-in-1 course (The Research Trio) as a pull request.
+#
+# The course lives in a third party's repo, so nothing from it is published
+# unreviewed: this opens a pull request, and merging it is what goes live.
+name: Sync 3-in-1 course
+
+on:
+  schedule:
+    # 02:30 UTC daily (08:30 in Dhaka).
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch or full commit SHA of the course repo to sync
+        default: main
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: sync-3-in-one
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: md-mustak-khan/3-in-one
+  DEST: public/3-in-one
+  BRANCH: sync/3-in-one
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub switches scheduled workflows off after 60 days without repo
+      # activity. Re-enabling an active one resets that clock. Workflows you
+      # turned off yourself are left off.
+      - name: Keep the scheduled syncs switched on
+        continue-on-error: true
+        run: |
+          for wf in sync-3-in-one.yml sync-internship.yml; do
+            api="repos/$GITHUB_REPOSITORY/actions/workflows/$wf"
+            if [ "$(gh api "$api" --jq .state)" = active ]; then
+              gh api -X PUT "$api/enable"
+            fi
+          done
+
+      - name: Check out this repo
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check out the course site
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ inputs.source_ref || 'main' }}
+          path: .course-src
+          persist-credentials: false
+
+      - name: Copy and check it
+        run: |
+          set -euo pipefail
+          echo "SHA=$(git -C .course-src rev-parse HEAD)" >> "$GITHUB_ENV"
+          python3 .github/scripts/sync_3in1.py .course-src "$DEST"
+          node --check "$DEST/script.js"
+          rm -rf .course-src
+
+      - name: Open or update the pull request
+        run: |
+          set -euo pipefail
+          git add -A -- "$DEST"
+          if git diff --cached --quiet -- "$DEST"; then
+            echo "Already in sync - nothing to propose."
+            exit 0
+          fi
+          git diff --cached --stat -- "$DEST"
+
+          title="Sync 3-in-1 course from ${SOURCE_REPO}@${SHA:0:7}"
+
+          # A pull request closed without merging means "no" to that version.
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            declined=$(gh pr list --head "$BRANCH" --state closed --limit 100 \
+              --json title,mergedAt --jq '.[] | select(.mergedAt == null) | .title')
+            if grep -qxF "$title" <<< "$declined"; then
+              echo "This version was already declined - not proposing it again."
+              exit 0
+            fi
+          fi
+
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+
+          # Do not push, and so redeploy the preview, when nothing is new.
+          if [ -n "$pr" ] && git fetch -q origin "$BRANCH" \
+            && git diff --cached --quiet FETCH_HEAD -- "$DEST"; then
+            echo "Pull request #$pr already proposes this version."
+            exit 0
+          fi
+
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "The course repo has changed. **Merging this publishes it to https://courses.biopc.org/3-in-one**; closing it declines this version."
+            echo
+            echo "Source: https://github.com/${SOURCE_REPO}/commit/${SHA}"
+            if ! git diff --cached --quiet -G'script\.google\.com' -- "$DEST"; then
+              echo
+              echo "> [!WARNING]"
+              echo "> The address that receives registrations has changed. Confirm it with the course owner before merging."
+            fi
+          } > "$body"
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q -C "$BRANCH"
+          git commit -q -m "$title"
+          git push --force origin "$BRANCH"
+
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title" --body-file "$body"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body"
+          fi
