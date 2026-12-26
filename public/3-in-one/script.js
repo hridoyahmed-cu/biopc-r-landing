@@ -5,7 +5,7 @@
  * After deploying your NEW 3-in-1 Google Apps Script (google-apps-script.gs),
  * replace the URL below with your Web App URL:
  */
-const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDq4H9jjNEVtLFuR_bhdjutIZrJWFxbia3Krb3apsGRtAs0r1ew_Mlj2Gz8kGmI7ly/exec';
+const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwFnA3kQyybiau9Na42GUE1xK2U6F6Oph8EzVATZ5lRlPvQ2dnY_fW66xAXBiWCrgPa4A/exec';
 
 const initPage = () => {
 
@@ -144,7 +144,7 @@ const initPage = () => {
   }
 
   /* ===== Countdown Timer & Automatic Deadline Cutoff ===== */
-  const deadline = new Date('2026-12-20T23:59:59+06:00');
+  const deadline = new Date('2026-12-31T23:59:59+06:00');
   let registrationClosedApplied = false;
 
   function isRegistrationClosed() {
@@ -167,10 +167,10 @@ const initPage = () => {
     }
     if (applyBtnEl) applyBtnEl.disabled = true;
     if (submitBtnEl) submitBtnEl.disabled = true;
-    if (submitTextEl) submitTextEl.textContent = 'Registration Closed (20 Dec 2026)';
+    if (submitTextEl) submitTextEl.textContent = 'Registration Closed (31 Dec 2026)';
     if (errEl) {
       errEl.hidden = false;
-      errEl.innerHTML = '<strong>Registration Closed:</strong> The registration deadline (20 December 2026) has passed. New registrations are no longer accepted.';
+      errEl.innerHTML = '<strong>Registration Closed:</strong> The registration deadline (31 December 2026) has passed. New registrations are no longer accepted.';
     }
   }
 
